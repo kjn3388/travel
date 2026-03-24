@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --tv-bg: #f4f1ec;
+  --tv-surface: #fffdfb;
+  --tv-card: #ebe6df;
+  --tv-border: #ddd4c8;
+  --tv-ink: #1c1917;
+  --tv-muted: #64605c;
+  --tv-subtle: #8a8580;
+  --tv-accent: #b45309;
+  --tv-accent-mid: #c9772e;
+  --tv-accent-soft: rgba(180, 83, 9, 0.1);
+  --tv-teal: #115e59;
+  --tv-teal-soft: rgba(17, 94, 89, 0.12);
+  --tv-shadow: 0 4px 24px -6px rgba(28, 25, 23, 0.08), 0 2px 10px -4px rgba(28, 25, 23, 0.05);
+  --tv-shadow-hover: 0 12px 40px -12px rgba(28, 25, 23, 0.12), 0 4px 16px -6px rgba(28, 25, 23, 0.06);
+  --tv-ring: rgba(17, 94, 89, 0.25);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  background: var(--tv-bg);
+  color: var(--tv-ink);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Shared utilities for forms & hierarchy */
+.tv-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tv-subtle);
+}
+
+.tv-field {
+  margin-top: 0.5rem;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--tv-border);
+  background-color: rgba(255, 253, 251, 0.85);
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  color: var(--tv-ink);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tv-field::placeholder {
+  color: var(--tv-muted);
+  opacity: 0.65;
+}
+
+.tv-field:hover {
+  border-color: color-mix(in srgb, var(--tv-border) 70%, var(--tv-teal));
+}
+
+.tv-field:focus {
+  border-color: color-mix(in srgb, var(--tv-teal) 35%, var(--tv-border));
+  background-color: #fffdfb;
+  box-shadow: 0 0 0 3px var(--tv-ring);
+}
+
+::selection {
+  background: var(--tv-teal-soft);
+  color: var(--tv-ink);
+}
